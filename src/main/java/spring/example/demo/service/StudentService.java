@@ -20,8 +20,10 @@ public class StudentService
         this.repo=repo;
     }
 
+    //including a logging mechanism here whenever this getstudents method executed
     public List<Student> getStudents()
     {
+
         return repo.findAll();
     }
     public Student getbyid(Long id){
