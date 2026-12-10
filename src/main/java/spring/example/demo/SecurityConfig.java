@@ -15,6 +15,7 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
@@ -70,14 +71,16 @@ public class SecurityConfig {
     //- MyUserDetailsService → implements UserDetailsService(our own implementation with our configuration).
 
 
-    //to check whether the username and password are correct(without any inmemory users we manually implement the userdetailservice)
+    //to check whether the username and password are correct(without any inmemory users we manually implement the userdetailservice which fetches the datas from database)
     @Bean
     public AuthenticationProvider authenticationProvider(UserDetailsService userDetailsService){
         //userDetailService contains the user details (username and password)
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
         //Dao verifes and do the authentication
         //NoOp without any encoding compare the plain text
-        provider.setPasswordEncoder(NoOpPasswordEncoder.getInstance());
+        //provider.setPasswordEncoder(NoOpPasswordEncoder.getInstance());
+        //if we  need a particular password encoder(incase of we used a hashing algo like bcrypt just set them)
+        provider.setPasswordEncoder(new BCryptPasswordEncoder(12));
         return provider;
     }
 

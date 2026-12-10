@@ -8,3 +8,4 @@ public interface UserRepository extends JpaRepository<Users,String>
 
     Users findByName(String name);
 }
+

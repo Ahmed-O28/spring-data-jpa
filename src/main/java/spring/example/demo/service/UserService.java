@@ -20,6 +20,11 @@ public class UserService {
         return repo.findAll();
     }
 
+    public Users adduser(Users user){
+        repo.save(user);
+        return user;
+    }
+
 
 
 }
