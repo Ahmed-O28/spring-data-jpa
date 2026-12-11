@@ -22,12 +22,18 @@ public class UserController {
     }
 
     private BCryptPasswordEncoder bcrypt = new BCryptPasswordEncoder(12);
-    @PostMapping("/adduser")
+    @PostMapping("/register")
     public Users adduser(@RequestBody Users user)
     {
         user.setPassword(bcrypt.encode(user.getPassword()));
         service.adduser(user);
         return user;
     }
+    @PostMapping("/login")
+    public String login(@RequestBody Users user){
+        System.out.println(user);
+        return service.verify(user);
+    }
+
 
 }
